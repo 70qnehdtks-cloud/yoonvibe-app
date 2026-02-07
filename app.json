@@ -1,29 +1,61 @@
 {
   "expo": {
-    "name": "yoonvibe",
+    "name": "윤바이브",
     "slug": "yoonvibe",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
+    "scheme": "yoonvibe",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yoonvibe.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "프로필 사진 및 게시글 이미지를 업로드하기 위해 사진 라이브러리 접근이 필요합니다.",
+        "NSCameraUsageDescription": "프로필 사진 및 게시글 이미지를 촬영하기 위해 카메라 접근이 필요합니다."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.yoonvibe.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "프로필 사진 및 게시글 이미지를 업로드하기 위해 사진 라이브러리 접근이 필요합니다.",
+          "cameraPermission": "프로필 사진 및 게시글 이미지를 촬영하기 위해 카메라 접근이 필요합니다."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c40d90d1-5faa-4615-98c4-349343b50a97"
+      }
+    },
+    "owner": "70qnehdtks"
   }
 }

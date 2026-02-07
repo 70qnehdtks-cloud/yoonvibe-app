@@ -1,20 +1,35 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
+import { AuthProvider } from './src/contexts/AuthContext';
+import { ModalProvider } from './src/contexts/ModalContext';
+import AppNavigator from './src/navigation/AppNavigator';
+import Alert from './src/components/common/Alert';
 
-export default function App() {
+function AppContent() {
+  const { theme, isDark } = useTheme();
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <NavigationContainer theme={theme}>
+        <StatusBar style={isDark ? 'light' : 'dark'} />
+        <AppNavigator />
+        <Alert />
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <ModalProvider>
+          <AppContent />
+        </ModalProvider>
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
